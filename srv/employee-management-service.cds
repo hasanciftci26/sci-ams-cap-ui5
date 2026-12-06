@@ -1,3 +1,4 @@
+using from './annotations/authorization/employee-management-authorizations';
 using {
     Employees         as DBEmployees,
     EmployeeAddresses as DBEmployeeAddresses,

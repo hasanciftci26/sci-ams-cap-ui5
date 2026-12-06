@@ -1,10 +1,10 @@
 using {cuid} from '@sap/cds/common';
 
-aspect CountryAspect {
+aspect ISOCountry {
     countryCode : String(2) not null;
 };
 
-entity Employees : CountryAspect {
+entity Employees : ISOCountry {
     key ID           : String(12);
         firstName    : String(40) not null;
         lastName     : String(40) not null;
@@ -16,7 +16,7 @@ entity Employees : CountryAspect {
                            on toDepartment.ID = $self.departmentID;
 };
 
-entity EmployeeAddresses : cuid, CountryAspect {
+entity EmployeeAddresses : cuid, ISOCountry {
     key employeeID            : Employees:ID;
         city                  : String(150) not null;
         postalCode            : String(150) not null;
