@@ -1,4 +1,4 @@
-using EmployeeManagement from '../../employee-management-service';
+using EmployeeManagement from '../../../employee-management-service';
 
 annotate EmployeeManagement.EmployeeAddresses with @(restrict: [
     {

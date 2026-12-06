@@ -2,10 +2,13 @@
     "requires": {
         "[development]": {
             "auth": {
-                "kind": "basic",
+                "kind": "mocked",
                 "users": {
                     "admin": {
-                        "password": "admin"
+                        "password": "admin",
+                        "policies": [
+                            "cap.EmployeeAddressViewer"
+                        ]
                     }
                 }
             }
