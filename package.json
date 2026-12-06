@@ -3,6 +3,10 @@
 	"version": "0.0.1",
 	"type": "module",
 	"private": true,
+	"scripts": {
+		"start": "cds-serve",
+		"build-ts": "tsc"
+	},
 	"dependencies": {
 		"@sap/cds": "^10",
 		"@sap/xssec": "^4"
@@ -14,8 +18,5 @@
 		"@types/node": "^26.0.0",
 		"tsx": "^4",
 		"typescript": "^7.0.0"
-	},
-	"scripts": {
-		"start": "cds-serve"
 	}
 }

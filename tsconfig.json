@@ -6,6 +6,8 @@
 		],
 		"module": "NodeNext",
 		"moduleResolution": "NodeNext",
+		"rootDir": "./",
+		"outDir": "./gen/srv",
 		"strict": true,
 		"noUncheckedIndexedAccess": true,
 		"exactOptionalPropertyTypes": true,
@@ -22,7 +24,6 @@
 		"skipLibCheck": true,
 		"noEmitOnError": true,
 		"sourceMap": true,
-		"noEmit": true,
 		"types": [
 			"@cap-js/cds-types"
 		]

@@ -14,6 +14,7 @@ build-parameters:
       commands:
         - npm ci
         - npx cds build --production
+        - npm run build-ts
 
 # ──────────────────────────────────────────────────────────────── Modules ─────────────────────────────────────────────────────────────────
 
