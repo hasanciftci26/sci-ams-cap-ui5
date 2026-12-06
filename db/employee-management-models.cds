@@ -10,6 +10,10 @@ entity Employees : CountryAspect {
         lastName     : String(40) not null;
         dateOfBirth  : Date not null;
         departmentID : Departments:ID not null;
+        toAddresses  : Composition of many EmployeeAddresses
+                           on toAddresses.toEmployee = $self;
+        toDepartment : Association to one Departments
+                           on toDepartment.ID = $self.departmentID;
 };
 
 entity EmployeeAddresses : cuid, CountryAspect {
@@ -19,6 +23,8 @@ entity EmployeeAddresses : cuid, CountryAspect {
         street                : String(150) not null;
         houseNumber           : String(150) not null;
         additionalAddressLine : String(150);
+        toEmployee            : Association to one Employees
+                                    on toEmployee.ID = $self.employeeID;
 };
 
 entity Departments : cuid {
