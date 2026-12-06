@@ -1,0 +1,20 @@
+{
+	"name": "sci-ams-cap-ui5",
+	"version": "0.0.1",
+	"type": "module",
+	"private": true,
+	"dependencies": {
+		"@sap/cds": "^10"
+	},
+	"devDependencies": {
+		"@cap-js/cds-types": "^0.20.0",
+		"@cap-js/sqlite": "^3",
+		"@sap/cds-dk": "^10",
+		"@types/node": "^26.0.0",
+		"tsx": "^4",
+		"typescript": "^7.0.0"
+	},
+	"scripts": {
+		"start": "cds-serve"
+	}
+}
