@@ -15,7 +15,8 @@ build-parameters:
         - npm ci
         - npx cds build --production
 
-# ──────────────────────────────────────────────────────────────── Modules ─────────────────────────────────────────────────────────────────        
+# ──────────────────────────────────────────────────────────────── Modules ─────────────────────────────────────────────────────────────────
+
 modules:
   - name: sci-ams-cap-ui5-srv
     type: nodejs
@@ -23,16 +24,38 @@ modules:
     parameters:
       instances: 1
       buildpack: nodejs_buildpack
+      routes:
+        # Normal route
+        - route: "${default-url}"
+
+        # mTLS route
+        - route: "${default-host}.cert.${default-domain}"        
     build-parameters:
       builder: npm-ci
     provides:
-      - name: srv-api # required by consumers of CAP services (e.g. approuter)
+      - name: backend-api
         properties:
-          srv-url: ${default-url}
+          # Normal URL
+          backend-url: ${default-url}
+
+          # mTLS URL
+          backend-cert-url: '${protocol}://${default-host}.cert.${default-domain}'
     requires:
-      []
+      - name: sci-ams-cap-ui5-ias
+        parameters:
+          config:
+            credential-type: X509_GENERATED
+            app-identifier: backend-service
 
 # ─────────────────────────────────────────────────────────────── Resources ────────────────────────────────────────────────────────────────
 
 resources:
-  []
+
+# ────────────────────────────── SAP Cloud Identity Services Instance ──────────────────────────────
+  - name: sci-ams-cap-ui5-ias
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: identity
+      service-name: sci-ams-cap-ui5-ias
+      service-plan: application
+      path: ./ias-config.json

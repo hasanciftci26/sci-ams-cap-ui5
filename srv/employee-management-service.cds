@@ -4,6 +4,7 @@ using {
     Departments       as DBDepartments
 } from '../db/employee-management-models';
 
+@requires: 'authenticated-user'
 service EmployeeManagement {
     entity Employees         as select from DBEmployees;
     entity EmployeeAddresses as select from DBEmployeeAddresses;

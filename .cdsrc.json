@@ -1,0 +1,17 @@
+{
+    "requires": {
+        "[development]": {
+            "auth": {
+                "kind": "basic",
+                "users": {
+                    "admin": {
+                        "password": "admin"
+                    }
+                }
+            }
+        },
+        "[production]": {
+            "auth": "ias"
+        }
+    }
+}

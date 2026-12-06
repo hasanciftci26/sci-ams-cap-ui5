@@ -4,7 +4,8 @@
 	"type": "module",
 	"private": true,
 	"dependencies": {
-		"@sap/cds": "^10"
+		"@sap/cds": "^10",
+		"@sap/xssec": "^4"
 	},
 	"devDependencies": {
 		"@cap-js/cds-types": "^0.20.0",

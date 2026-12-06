@@ -1,0 +1,19 @@
+{
+    "display-name": "sci-ams-cap-ui5",
+    "authorization": {
+        "enabled": true,
+        "value-help-url": "",
+        "value-help-api-name": ""
+    },
+    "oauth2-configuration": {
+        "token-policy": {
+            "access-token-format": "jwt"
+        },
+        "redirect-uris": [
+            "https://*sci-ams-cap-approuter.cfapps.eu10-005.hana.ondemand.com/login/callback?authType=ias"
+        ],
+        "post-logout-redirect-uris": [
+            "https://*sci-ams-cap-approuter.cfapps.eu10-005.hana.ondemand.com/**"
+        ]
+    }
+}
