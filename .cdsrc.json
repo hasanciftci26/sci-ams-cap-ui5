@@ -1,19 +1,21 @@
 {
     "requires": {
         "[development]": {
+            "db": "sqlite:memory",
             "auth": {
                 "kind": "mocked",
                 "users": {
                     "admin": {
                         "password": "admin",
                         "policies": [
-                            "cap.EmployeeAddressViewer"
+                            "cap.EmployeeMasterDataAdmin"
                         ]
                     }
                 }
             }
         },
         "[production]": {
+            "db": "sqlite:memory",
             "auth": "ias"
         }
     }
