@@ -3,7 +3,7 @@
     "authenticationMethod": "route",
     "routes": [
         {
-            "source": "^/odata/v2/company-management/(.*)$",
+            "source": "^/odata/v2/employee-management/(.*)$",
             "destination": "backend-api",
             "authenticationType": "ias"
         },
