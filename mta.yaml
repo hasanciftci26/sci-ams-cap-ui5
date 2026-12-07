@@ -19,6 +19,8 @@ build-parameters:
 # ──────────────────────────────────────────────────────────────── Modules ─────────────────────────────────────────────────────────────────
 
 modules:
+
+# ─────────────────────────────────────── CAP Backend Module ───────────────────────────────────────
   - name: sci-ams-cap-ui5-srv
     type: nodejs
     path: gen/srv
@@ -33,6 +35,8 @@ modules:
         - route: "${default-host}.cert.${default-domain}"
     build-parameters:
       builder: npm-ci
+      ignore:
+        - node_modules/      
     provides:
       - name: backend-api
         properties:
@@ -42,6 +46,7 @@ modules:
           # mTLS URL
           backend-cert-url: '${protocol}://${default-host}.cert.${default-domain}'
     requires:
+      - name: sci-ams-cap-destination
       - name: sci-ams-cap-ui5-ias
         parameters:
           config:
@@ -73,6 +78,66 @@ modules:
           config:
             credential-type: X509_GENERATED
             app-identifier: policy-deployer
+    build-parameters:
+      ignore:
+        - node_modules/            
+
+# ────────────────────────────────────── SAP AppRouter Module ──────────────────────────────────────
+  - name: sci-ams-cap-approuter
+    type: approuter.nodejs
+    path: app/router
+    requires:
+      - name: sci-ams-cap-destination
+      - name: sci-ams-cap-html5-runtime
+      - name: sci-ams-cap-ui5-ias
+        parameters:
+          config:
+            credential-type: X509_GENERATED
+            app-identifier: approuter
+      - name: backend-api
+        group: destinations
+        properties:
+          name: backend-api
+          url: "~{backend-cert-url}"
+          forwardAuthToken: true
+          forwardAuthCertificates: true
+    parameters:
+      disk-quota: 256M
+      memory: 256M    
+      keep-existing-routes: true
+    properties:
+      SESSION_TIMEOUT: 30
+      INCOMING_CONNECTION_TIMEOUT: 0
+      npm_config_cache: .npmcache
+      npm_config_prefer_offline: true
+
+# ────────────────────────────────────────── HTML5 Module ──────────────────────────────────────────
+  - name: sci-ams-cap-html5
+    type: html5
+    path: app/ui
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:prod
+      supported-platforms: []
+
+# ─────────────────────────────────────── UI Deployer Module ───────────────────────────────────────
+  - name: sci-ams-cap-ui-deployer
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: sci-ams-cap-html5-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: html5-build-result
+      requires:
+        - name: sci-ams-cap-html5
+          target-path: html5-build-result/
+          artifacts:
+            - sci-ams-cap-ui.zip
 
 # ─────────────────────────────────────────────────────────────── Resources ────────────────────────────────────────────────────────────────
 
@@ -86,3 +151,42 @@ resources:
       service-name: sci-ams-cap-ui5-ias
       service-plan: application
       path: ./ias-config.json
+
+# ────────────────────────────────────── Destination Service ───────────────────────────────────────
+  - name: sci-ams-cap-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        HTML5Runtime_enabled: false
+        init_data:
+          instance:
+            destinations:
+              - Name: backend-api
+                Type: HTTP
+                Authentication: NoAuthentication
+                ProxyType: Internet
+                URL: ~{backend-api/backend-cert-url}
+                Description: CAP Backend Service Destination
+                HTML5.DynamicDestination: true
+                HTML5.Timeout: 300000
+                HTML5.ForwardAuthToken: true
+                HTML5.ForwardAuthCertificates: true
+            existing_destinations_policy: update
+      service: destination
+      service-plan: lite
+    requires:
+      - name: backend-api
+
+# ───────────────────────────────── HTML5 Repository Host Service ──────────────────────────────────
+  - name: sci-ams-cap-html5-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+
+# ──────────────────────────────── HTML5 Repository Runtime Service ────────────────────────────────
+  - name: sci-ams-cap-html5-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
