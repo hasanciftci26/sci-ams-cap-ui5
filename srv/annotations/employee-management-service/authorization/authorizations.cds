@@ -18,7 +18,7 @@ annotate EmployeeManagement.Employees with @(restrict: [
     {
         grant: '*',
         to   : 'EmployeeMasterDataAdminRegional',
-        where: ($user.userRegion = countryCode)
+        where: (countryCode = $user.userRegion)
     },
     {
         grant: 'READ',

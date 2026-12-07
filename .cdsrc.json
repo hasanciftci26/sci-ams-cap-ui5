@@ -8,8 +8,11 @@
                     "admin": {
                         "password": "admin",
                         "policies": [
-                            "cap.EmployeeMasterDataAdmin"
-                        ]
+                            "cap.EmployeeMasterDataAdminRegional"
+                        ],
+                        "attr": {
+                            "userRegion": "FR"
+                        }
                     }
                 }
             }
