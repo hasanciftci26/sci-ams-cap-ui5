@@ -10,6 +10,7 @@ import ResourceModel from "sap/ui/model/resource/ResourceModel";
 import JSONModelManager from "sci/ams/cap/model/JSONModelManager";
 import Formatter from "sci/ams/cap/model/Formatter";
 import FragmentManager from "sci/ams/cap/lib/core/FragmentManager";
+import ODataModel from "sap/ui/model/odata/v2/ODataModel";
 
 /**
  * @namespace sci.ams.cap.controller
@@ -44,6 +45,16 @@ export default abstract class BaseController extends Controller {
 
         return element as T;
     }
+
+    public getODataModel(name?: string) {
+        const model = this.getComponent().getModel(name);
+
+        if (model instanceof ODataModel === false) {
+            throw new Error(`The sap.ui.model.odata.v2.ODataModel with the following name was not found: ${name}`);
+        }
+
+        return model;
+    }    
 
     public getText(key: string, args?: any[]) {
         const model = this.getComponent().getModel("i18n");

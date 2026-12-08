@@ -12,7 +12,7 @@
         showHeader="false"
     >
         <content>
-            <!-- <IconTabBar>
+            <IconTabBar>
                 <items>
                     <IconTabFilter
                         key="Employees"
@@ -32,7 +32,12 @@
                                 selectionMode="Single"
                                 selectionBehavior="Row"
                                 busyIndicatorDelay="0"
-                                rows="{employees>/}"
+                                rows="{
+                                    path: '/Employees',
+                                    events: {
+                                        dataReceived: '.onEmployeesReceived'
+                                    }
+                                }"
                             >
                                 <table:extension>
                                     <OverflowToolbar>
@@ -67,7 +72,7 @@
                                         </table:label>
                                         <table:template>
                                             <Text
-                                                text="{employees>employeeID}"
+                                                text="{ID}"
                                             />
                                         </table:template>
                                     </table:Column>
@@ -78,7 +83,7 @@
                                         </table:label>
                                         <table:template>
                                             <Text
-                                                text="{employees>firstName}"
+                                                text="{firstName}"
                                             />
                                         </table:template>
                                     </table:Column>
@@ -88,7 +93,7 @@
                                             <Label text="Last Name" />
                                         </table:label>
                                         <table:template>
-                                            <Text text="{employees>lastName}" />
+                                            <Text text="{lastName}" />
                                         </table:template>
                                     </table:Column>
 
@@ -98,7 +103,7 @@
                                         </table:label>
                                         <table:template>
                                             <Text
-                                                text="{employees>countryCode}"
+                                                text="{countryCode}"
                                             />
                                         </table:template>
                                     </table:Column>
@@ -110,7 +115,7 @@
                                         <table:template>
                                             <Text
                                                 text="{
-                                                    path: 'employees>dateOfBirth',
+                                                    path: 'dateOfBirth',
                                                     type: 'sap.ui.model.odata.type.Date',
                                                     formatOptions: {
                                                         pattern: 'dd MMMM y',
@@ -127,7 +132,7 @@
                                         </table:label>
                                         <table:template>
                                             <Text
-                                                text="{employees>departmentID}"
+                                                text="{departmentID}"
                                             />
                                         </table:template>
                                     </table:Column>
@@ -158,7 +163,12 @@
                                 selectionMode="Single"
                                 selectionBehavior="Row"
                                 busyIndicatorDelay="0"
-                                rows="{departments>/}"
+                                rows="{
+                                    path: '/Departments',
+                                    events: {
+                                        dataReceived: '.onDepartmentsReceived'
+                                    }                                
+                                }"
                             >
                                 <table:extension>
                                     <OverflowToolbar>
@@ -189,7 +199,7 @@
                                         </table:label>
                                         <table:template>
                                             <Text
-                                                text="{departments>departmentID}"
+                                                text="{ID}"
                                             />
                                         </table:template>
                                     </table:Column>
@@ -199,7 +209,7 @@
                                             <Label text="Name" />
                                         </table:label>
                                         <table:template>
-                                            <Text text="{departments>name}" />
+                                            <Text text="{name}" />
                                         </table:template>
                                     </table:Column>
                                 </table:columns>
@@ -211,7 +221,7 @@
                         </content>
                     </IconTabFilter>
                 </items>
-            </IconTabBar> -->
+            </IconTabBar>
         </content>
     </Page>
 </mvc:View>

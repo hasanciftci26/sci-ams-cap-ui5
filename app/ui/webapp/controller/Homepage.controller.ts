@@ -1,20 +1,11 @@
 import MessageStrip from "sap/m/MessageStrip";
-import BusyIndicator from "sap/ui/core/BusyIndicator";
-import SimpleForm from "sap/ui/layout/form/SimpleForm";
-import Context from "sap/ui/model/Context";
+import Filter from "sap/ui/model/Filter";
+import Context from "sap/ui/model/odata/v2/Context";
+import ODataListBinding from "sap/ui/model/odata/v2/ODataListBinding";
+import { ODataModel$RequestFailedEvent } from "sap/ui/model/odata/v2/ODataModel";
 import Table from "sap/ui/table/Table";
 import BaseController from "sci/ams/cap/controller/BaseController";
 import FragmentManager from "sci/ams/cap/lib/core/FragmentManager";
-import SimpleFormValidator from "sci/ams/cap/lib/core/SimpleFormValidator";
-import { Nullable } from "sci/ams/cap/types/Global.types";
-// import {
-//     Department,
-//     Employee,
-//     EmployeeAddress,
-//     EmployeeAddressCreate,
-//     EmployeeAddressFinalData,
-//     EmployeeAddressInitialData
-// } from "sci/ams/cap/types/Homepage.types";
 
 /**
  * @namespace sci.ams.cap.controller
@@ -24,22 +15,18 @@ export default class Homepage extends BaseController {
     // Properties
     // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-    // private initialEmployeeData: Employee;
-    // private initialDepartmentData: Department;
-    // private employeeAddressFragment: FragmentManager;
-    // private selectedEmployeeID: string;
-    // private selectedEmployeeName: string;
-    // private initialEmployeeAddressData: EmployeeAddressFinalData;
+    private selectedEmployeeID: string;
+    private selectedEmployeeName: string;
+    private employeeAddressFragment: FragmentManager;
 
     // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
     // Lifecycle Methods
     // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-    // public override onInit() {
-    //     this.employeeAddressFragment = new FragmentManager(this);
-    //     this.loadEmployees();
-    //     this.loadDepartments();
-    // }
+    public override onInit() {
+        this.getODataModel().attachRequestFailed(this.onODataRequestFailed, this);
+        this.employeeAddressFragment = new FragmentManager(this);
+    }
 
     // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
     // Event Handlers
@@ -295,23 +282,23 @@ export default class Homepage extends BaseController {
     //     });
     // }
 
-    // public onDisplayEmployeeAddresses() {
-    //     const employee = this.getSelectedEmployeeData();
+    public onDisplayEmployeeAddresses() {
+        const context = this.getSelectedEmployeeContext();
 
-    //     if (!employee) {
-    //         this.showError("Please select an employee record on the table.");
-    //         return;
-    //     }
+        if (!context) {
+            this.showError("Please select an employee record on the table.");
+            return;
+        }
 
-    //     const dialogTitle = `${employee.firstName} ${employee.lastName}'s Addresses`;
-    //     this.selectedEmployeeID = employee.employeeID;
-    //     this.selectedEmployeeName = `${employee.firstName} ${employee.lastName}`;
+        this.selectedEmployeeID = context.getProperty("ID");
+        this.selectedEmployeeName = `${context.getProperty("firstName")} ${context.getProperty("lastName")}`;
 
-    //     this.fragment.openDialog("homepage.employee.DisplayEmployeeAddresses").then((dialog) => {
-    //         dialog.setTitle(dialogTitle);
-    //         this.loadEmployeeAddresses();
-    //     });
-    // }
+        this.fragment.openDialog("homepage.employee.DisplayEmployeeAddresses").then((dialog) => {
+            const binding = this.getById<Table>("tblEmployeeAddresses").getBinding("rows") as ODataListBinding;
+            dialog.setTitle(`${this.selectedEmployeeName}'s Addresses`);
+            binding.filter(new Filter("employeeID", "EQ", this.selectedEmployeeID));
+        });
+    }
 
     // public onNewEmployeeAddress() {
     //     this.createEmployeeAddressModel({
@@ -451,159 +438,81 @@ export default class Homepage extends BaseController {
     //     });
     // }
 
-    // public onCloseDialog() {
-    //     this.fragment.closeDialog();
-    // }
+    public onCloseDialog() {
+        this.fragment.closeDialog();
+    }
 
-    // public onDialogESC(event: { resolve: Function; reject: Function; }) {
-    //     event.reject();
-    //     this.fragment.closeDialog();
-    // }
+    public onDialogESC(event: { resolve: Function; reject: Function; }) {
+        event.reject();
+        this.fragment.closeDialog();
+    }
 
-    // public onCloseAddressDialog() {
-    //     this.employeeAddressFragment.closeDialog();
-    // }
+    public onCloseAddressDialog() {
+        this.employeeAddressFragment.closeDialog();
+    }
 
-    // public onAddressDialogESC(event: { resolve: Function; reject: Function; }) {
-    //     event.reject();
-    //     this.employeeAddressFragment.closeDialog();
-    // }
+    public onAddressDialogESC(event: { resolve: Function; reject: Function; }) {
+        event.reject();
+        this.employeeAddressFragment.closeDialog();
+    }
 
     // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
     // Internal Methods
     // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-    // private async loadEmployees() {
-    //     const table = this.getById<Table>("tblEmployees");
-    //     const messageStrip = this.getById<MessageStrip>("msgEmployeeError");
+    private onODataRequestFailed(event: ODataModel$RequestFailedEvent) {
+        const url = event.getParameter("url") as string;
+        const method = event.getParameter("method") as string;
+        const statusCode = (event.getParameter("response") as { statusCode: string; }).statusCode;
 
-    //     table.setBusy(true);
+        if (method === "GET" && statusCode === "403") {
+            switch (true) {
+                case url.startsWith("Employees"):
+                    this.getById<MessageStrip>("msgEmployeeError").setVisible(true);
+                    this.getById<MessageStrip>("msgEmployeeError").setText("You are not authorized to display employees.");
+                    break;
+                case url.startsWith("EmployeeAddresses"):
+                    this.getById<MessageStrip>("msgEmployeeAddressError").setVisible(true);
+                    this.getById<MessageStrip>("msgEmployeeAddressError").setText("You are not authorized to display employee addresses.");
+                    break;
+                case url.startsWith("Departments"):
+                    this.getById<MessageStrip>("msgDepartmentError").setVisible(true);
+                    this.getById<MessageStrip>("msgDepartmentError").setText("You are not authorized to display departments.");
+                    break;
+            }
+        }
+    }
 
-    //     try {
-    //         const http = new HttpClient();
-    //         const employees = await http.get<Employee[]>("/employee");
+    private getSelectedEmployeeContext() {
+        const table = this.getById<Table>("tblEmployees");
+        const selectedIndices = table.getSelectedIndices();
 
-    //         this.json.createAndSetModel(this.getCurrentView(), "employees", employees);
-    //     } catch (error) {
-    //         messageStrip.setVisible(true);
+        if (!selectedIndices.length) {
+            return;
+        }
 
-    //         if (error instanceof HttpError && error.status === 403) {
-    //             messageStrip.setText("You are not authorized to display employees.");
-    //             return;
-    //         }
+        return table.getContextByIndex(selectedIndices[0] as number) as Context;
+    }
 
-    //         messageStrip.setText((error as Error).message);
-    //     } finally {
-    //         table.setBusy(false);
-    //     }
-    // }
+    private getSelectedDepartmentContext() {
+        const table = this.getById<Table>("tblDepartments");
+        const selectedIndices = table.getSelectedIndices();
 
-    // private async loadDepartments() {
-    //     const table = this.getById<Table>("tblDepartments");
-    //     const messageStrip = this.getById<MessageStrip>("msgDepartmentError");
+        if (!selectedIndices.length) {
+            return;
+        }
 
-    //     table.setBusy(true);
+        return table.getContextByIndex(selectedIndices[0] as number) as Context;
+    }
 
-    //     try {
-    //         const http = new HttpClient();
-    //         const departments = await http.get<Department[]>("/department");
+    private getSelectedEmployeeAddressContext() {
+        const table = this.getById<Table>("tblEmployeeAddresses");
+        const selectedIndices = table.getSelectedIndices();
 
-    //         messageStrip.setVisible(false);
-    //         this.json.createAndSetModel(this.getCurrentView(), "departments", departments);
-    //     } catch (error) {
-    //         messageStrip.setVisible(true);
+        if (!selectedIndices.length) {
+            return;
+        }
 
-    //         if (error instanceof HttpError && error.status === 403) {
-    //             messageStrip.setText("You are not authorized to display departments.");
-    //             return;
-    //         }
-
-    //         messageStrip.setText((error as Error).message);
-    //     } finally {
-    //         table.setBusy(false);
-    //     }
-    // }
-
-    // private async loadEmployeeAddresses() {
-    //     const table = this.getById<Table>("tblEmployeeAddresses");
-    //     const messageStrip = this.getById<MessageStrip>("msgEmployeeAddressError");
-
-    //     this.json.createAndSetModel(this.getCurrentView(), "employeeAddresses", []);
-    //     table.setBusy(true);
-
-    //     try {
-    //         const http = new HttpClient();
-    //         const employeeAddresses = await http.get<EmployeeAddress[]>(`/employee/${this.selectedEmployeeID}/address`);
-
-    //         this.json.setModelData("employeeAddresses", employeeAddresses);
-    //     } catch (error) {
-    //         messageStrip.setVisible(true);
-
-    //         if (error instanceof HttpError && error.status === 403) {
-    //             messageStrip.setText("You are not authorized to display employee addresses.");
-    //             return;
-    //         }
-
-    //         messageStrip.setText((error as Error).message);
-    //     } finally {
-    //         table.setBusy(false);
-    //     }
-    // }
-
-    // private getSelectedEmployeeData() {
-    //     const table = this.getById<Table>("tblEmployees");
-    //     const selectedIndices = table.getSelectedIndices();
-
-    //     if (!selectedIndices.length) {
-    //         return;
-    //     }
-
-    //     return (table.getContextByIndex(selectedIndices[0] as number) as Context).getObject() as Employee;
-    // }
-
-    // private getSelectedDepartmentData() {
-    //     const table = this.getById<Table>("tblDepartments");
-    //     const selectedIndices = table.getSelectedIndices();
-
-    //     if (!selectedIndices.length) {
-    //         return;
-    //     }
-
-    //     return (table.getContextByIndex(selectedIndices[0] as number) as Context).getObject() as Department;
-    // }
-
-    // private getSelectedEmployeeAddressData() {
-    //     const table = this.getById<Table>("tblEmployeeAddresses");
-    //     const selectedIndices = table.getSelectedIndices();
-
-    //     if (!selectedIndices.length) {
-    //         return;
-    //     }
-
-    //     return (table.getContextByIndex(selectedIndices[0] as number) as Context).getObject() as EmployeeAddress;
-    // }
-
-    // private createEmployeeModel(data: Nullable<Employee>) {
-    //     this.json.createAndSetModel(this.getCurrentView(), "employee", data);
-    // }
-
-    // private createDepartmentModel(data: Nullable<Department>) {
-    //     this.json.createAndSetModel(this.getCurrentView(), "department", data);
-    // }
-
-    // private createEmployeeAddressModel(data: EmployeeAddressInitialData) {
-    //     this.json.createAndSetModel(this.getCurrentView(), "employeeAddress", data);
-    // }
-
-    // private getChanges<T extends object>(initial: T, current: T): Partial<T> {
-    //     return Object.keys(current).reduce<Partial<T>>((changes, key) => {
-    //         const property = key as keyof T;
-
-    //         if (initial[property] !== current[property]) {
-    //             changes[property] = current[property];
-    //         }
-
-    //         return changes;
-    //     }, {});
-    // }
+        return table.getContextByIndex(selectedIndices[0] as number) as Context;
+    }
 }
