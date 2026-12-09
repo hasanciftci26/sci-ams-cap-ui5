@@ -145,65 +145,47 @@ export default class Homepage extends BaseController {
         this.submitODataChanges("You are not authorized to update a department.", this.fragment);
     }
 
-    // public onDeleteEmployee() {
-    //     const employee = this.getSelectedEmployeeData();
+    public onDeleteEmployee() {
+        const context = this.getSelectedEmployeeContext();
 
-    //     if (!employee) {
-    //         this.showError("Please select an employee record on the table.");
-    //         return;
-    //     }
+        if (!context) {
+            this.showError("Please select an employee record on the table.");
+            return;
+        }
 
-    //     this.showConfirm("The selected employee will be permanently deleted. Would you like to continue?", async () => {
-    //         BusyIndicator.show(0);
+        this.showConfirm("The selected employee will be permanently deleted. Would you like to continue?", async () => {
+            BusyIndicator.show(0);
 
-    //         try {
-    //             const http = new HttpClient();
+            context.delete({
+                groupId: "$direct"
+            }).catch((error) => {
+                // TODO
+            }).finally(() => {
+                BusyIndicator.hide();
+            });
+        });
+    }
 
-    //             await http.delete(`/employee/${employee.employeeID}`);
+    public onDeleteDepartment() {
+        const context = this.getSelectedDepartmentContext();
 
-    //             this.loadEmployees();
-    //         } catch (error) {
-    //             if (error instanceof HttpError && error.status === 403) {
-    //                 this.showError("You are not authorized to delete an employee.");
-    //                 return;
-    //             }
+        if (!context) {
+            this.showError("Please select a department record on the table.");
+            return;
+        }
 
-    //             this.showError((error as Error).message);
-    //         } finally {
-    //             BusyIndicator.hide();
-    //         }
-    //     });
-    // }
+        this.showConfirm("The selected department will be permanently deleted. Would you like to continue?", async () => {
+            BusyIndicator.show(0);
 
-    // public onDeleteDepartment() {
-    //     const department = this.getSelectedDepartmentData();
-
-    //     if (!department) {
-    //         this.showError("Please select a department record on the table.");
-    //         return;
-    //     }
-
-    //     this.showConfirm("The selected department will be permanently deleted. Would you like to continue?", async () => {
-    //         BusyIndicator.show(0);
-
-    //         try {
-    //             const http = new HttpClient();
-
-    //             await http.delete(`/department/${department.departmentID}`);
-
-    //             this.loadDepartments();
-    //         } catch (error) {
-    //             if (error instanceof HttpError && error.status === 403) {
-    //                 this.showError("You are not authorized to delete a department.");
-    //                 return;
-    //             }
-
-    //             this.showError((error as Error).message);
-    //         } finally {
-    //             BusyIndicator.hide();
-    //         }
-    //     });
-    // }
+            context.delete({
+                groupId: "$direct"
+            }).catch((error) => {
+                // TODO
+            }).finally(() => {
+                BusyIndicator.hide();
+            });
+        });
+    }
 
     public onDisplayEmployeeAddresses() {
         const context = this.getSelectedEmployeeContext();
@@ -279,35 +261,26 @@ export default class Homepage extends BaseController {
         this.submitODataChanges("You are not authorized to update an employee address.", this.employeeAddressFragment);
     }
 
-    // public onDeleteEmployeeAddress() {
-    //     const employeeAddress = this.getSelectedEmployeeAddressData();
+    public onDeleteEmployeeAddress() {
+        const context = this.getSelectedEmployeeAddressContext();
 
-    //     if (!employeeAddress) {
-    //         this.showError("Please select an employee address record on the table.");
-    //         return;
-    //     }
+        if (!context) {
+            this.showError("Please select an employee address record on the table.");
+            return;
+        }
 
-    //     this.showConfirm("The selected employee address will be permanently deleted. Would you like to continue?", async () => {
-    //         BusyIndicator.show(0);
+        this.showConfirm("The selected employee address will be permanently deleted. Would you like to continue?", async () => {
+            BusyIndicator.show(0);
 
-    //         try {
-    //             const http = new HttpClient();
-
-    //             await http.delete(`/employee/${this.selectedEmployeeID}/address/${employeeAddress.addressID}`);
-
-    //             this.loadEmployeeAddresses();
-    //         } catch (error) {
-    //             if (error instanceof HttpError && error.status === 403) {
-    //                 this.showError("You are not authorized to delete an employee address.");
-    //                 return;
-    //             }
-
-    //             this.showError((error as Error).message);
-    //         } finally {
-    //             BusyIndicator.hide();
-    //         }
-    //     });
-    // }
+            context.delete({
+                groupId: "$direct"
+            }).catch((error) => {
+                // TODO
+            }).finally(() => {
+                BusyIndicator.hide();
+            });
+        });
+    }
 
     public onCloseEmployeeDialog() {
         this.getODataModel().resetChanges([this.employeeContext.getPath()], true, true);
