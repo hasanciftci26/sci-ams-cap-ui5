@@ -56,175 +56,93 @@ export default class Homepage extends BaseController {
             return;
         }
 
-        BusyIndicator.show(0);
+        this.submitODataChanges("You are not authorized to create an employee.", this.fragment);
+    }
 
-        this.getODataModel().submitChanges({
-            success: (response?: ODataResponse) => {
-                BusyIndicator.hide();
-                const parser = new ODataResponseParser(response);
+    public onNewDepartment() {
+        this.departmentContext = this.getODataModel().createEntry("/Departments", {}) as Context;
 
-                if (parser.isSuccessful()) {
-                    this.fragment.closeDialog();
-                } else {
-                    const errorMessage = parser.getStatusCode() === "403" ?
-                        "You are not authorized to create an employee." :
-                        parser.getErrorMessage();
-
-                    this.showError(errorMessage);
-                }
-            },
-            error: () => {
-                BusyIndicator.hide();
-                this.showError("An unexpected error has occurred. Please contact your administrator.");
-            }
+        this.fragment.openDialog("homepage.department.NewDepartment").then((dialog) => {
+            dialog.setBindingContext(this.departmentContext);
         });
     }
 
-    // public onNewDepartment() {
-    //     this.createDepartmentModel({
-    //         departmentID: null,
-    //         name: null
-    //     });
+    public async onCreateNewDepartment() {
+        const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfNewDepartment"));
 
-    //     this.fragment.openDialog("homepage.department.NewDepartment");
-    // }
+        if (hasError) {
+            this.showError("Please correct the highlighted fields.");
+            return;
+        }
 
-    // public async onCreateNewDepartment() {
-    //     const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfNewDepartment"));
+        this.submitODataChanges("You are not authorized to create a department.", this.fragment);
+    }
 
-    //     if (hasError) {
-    //         this.showError("Please correct the highlighted fields.");
-    //         return;
-    //     }
+    public onEditEmployee() {
+        const context = this.getSelectedEmployeeContext();
 
-    //     BusyIndicator.show(0);
+        if (!context) {
+            this.showError("Please select an employee record on the table.");
+            return;
+        }
 
-    //     const data = this.json.getModelData<Department>("department");
+        this.employeeContext = context;
+        this.selectedEmployeeID = context.getProperty("ID");
+        this.selectedEmployeeName = `${context.getProperty("firstName")} ${context.getProperty("lastName")}`;
 
-    //     try {
-    //         const http = new HttpClient();
+        this.fragment.openDialog("homepage.employee.EditEmployee").then((dialog) => {
+            dialog.setBindingContext(context);
+            dialog.setTitle(`Edit ${this.selectedEmployeeName}`);
+        });
+    }
 
-    //         await http.post<Department, Department>("/department", data);
+    public async onCompleteEditEmployee() {
+        if (!this.getODataModel().hasPendingChanges()) {
+            this.showError("No changes were made.");
+            return;
+        }
 
-    //         this.fragment.closeDialog();
-    //         this.loadDepartments();
-    //     } catch (error) {
-    //         if (error instanceof HttpError && error.status === 403) {
-    //             this.showError("You are not authorized to create a department.");
-    //             return;
-    //         }
+        const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfEditEmployee"));
 
-    //         this.showError((error as Error).message);
-    //     } finally {
-    //         BusyIndicator.hide();
-    //     }
-    // }
+        if (hasError) {
+            this.showError("Please correct the highlighted fields.");
+            return;
+        }
 
-    // public onEditEmployee() {
-    //     const employee = this.getSelectedEmployeeData();
+        this.submitODataChanges("You are not authorized to update an employee.", this.fragment);
+    }
 
-    //     if (!employee) {
-    //         this.showError("Please select an employee record on the table.");
-    //         return;
-    //     }
+    public onEditDepartment() {
+        const context = this.getSelectedDepartmentContext();
 
-    //     this.initialEmployeeData = { ...employee };
-    //     this.createEmployeeModel({ ...employee });
-    //     this.fragment.openDialog("homepage.employee.EditEmployee");
-    // }
+        if (!context) {
+            this.showError("Please select a department record on the table.");
+            return;
+        }
 
-    // public async onCompleteEditEmployee() {
-    //     const data = this.json.getModelData<Employee>("employee");
-    //     const { employeeID, ...current } = data;
-    //     const { employeeID: _, ...initial } = this.initialEmployeeData;
+        this.departmentContext = context;
 
-    //     const payload = this.getChanges(initial, current);
+        this.fragment.openDialog("homepage.department.EditDepartment").then((dialog) => {
+            dialog.setBindingContext(context);
+            dialog.setTitle(`Edit ${context.getProperty("name")}`);
+        });
+    }
 
-    //     if (!Object.keys(payload).length) {
-    //         this.showError("No changes were made.");
-    //         return;
-    //     }
+    public async onCompleteEditDepartment() {
+        if (!this.getODataModel().hasPendingChanges()) {
+            this.showError("No changes were made.");
+            return;
+        }
 
-    //     const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfEditEmployee"));
+        const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfEditDepartment"));
 
-    //     if (hasError) {
-    //         this.showError("Please correct the highlighted fields.");
-    //         return;
-    //     }
+        if (hasError) {
+            this.showError("Please correct the highlighted fields.");
+            return;
+        }
 
-    //     BusyIndicator.show(0);
-
-    //     try {
-    //         const http = new HttpClient();
-
-    //         await http.patch<Employee, Partial<Omit<Employee, "employeeID">>>(`/employee/${employeeID}`, payload);
-
-    //         this.fragment.closeDialog();
-    //         this.loadEmployees();
-    //     } catch (error) {
-    //         if (error instanceof HttpError && error.status === 403) {
-    //             this.showError("You are not authorized to update an employee.");
-    //             return;
-    //         }
-
-    //         this.showError((error as Error).message);
-    //     } finally {
-    //         BusyIndicator.hide();
-    //     }
-    // }
-
-    // public onEditDepartment() {
-    //     const department = this.getSelectedDepartmentData();
-
-    //     if (!department) {
-    //         this.showError("Please select a department record on the table.");
-    //         return;
-    //     }
-
-    //     this.initialDepartmentData = { ...department };
-    //     this.createDepartmentModel({ ...department });
-    //     this.fragment.openDialog("homepage.department.EditDepartment");
-    // }
-
-    // public async onCompleteEditDepartment() {
-    //     const data = this.json.getModelData<Department>("department");
-    //     const { departmentID, ...current } = data;
-    //     const { departmentID: _, ...initial } = this.initialDepartmentData;
-
-    //     const payload = this.getChanges(initial, current);
-
-    //     if (!Object.keys(payload).length) {
-    //         this.showError("No changes were made.");
-    //         return;
-    //     }
-
-    //     const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfEditDepartment"));
-
-    //     if (hasError) {
-    //         this.showError("Please correct the highlighted fields.");
-    //         return;
-    //     }
-
-    //     BusyIndicator.show(0);
-
-    //     try {
-    //         const http = new HttpClient();
-
-    //         await http.patch<Department, Partial<Omit<Department, "departmentID">>>(`/department/${departmentID}`, payload);
-
-    //         this.fragment.closeDialog();
-    //         this.loadDepartments();
-    //     } catch (error) {
-    //         if (error instanceof HttpError && error.status === 403) {
-    //             this.showError("You are not authorized to update a department.");
-    //             return;
-    //         }
-
-    //         this.showError((error as Error).message);
-    //     } finally {
-    //         BusyIndicator.hide();
-    //     }
-    // }
+        this.submitODataChanges("You are not authorized to update a department.", this.fragment);
+    }
 
     // public onDeleteEmployee() {
     //     const employee = this.getSelectedEmployeeData();
@@ -542,5 +460,30 @@ export default class Homepage extends BaseController {
         }
 
         return table.getContextByIndex(selectedIndices[0] as number) as Context;
+    }
+
+    private submitODataChanges(unauthorizedErrorMessage: string, fragment: FragmentManager) {
+        BusyIndicator.show(0);
+
+        this.getODataModel().submitChanges({
+            success: (response?: ODataResponse) => {
+                BusyIndicator.hide();
+                const parser = new ODataResponseParser(response);
+
+                if (parser.isSuccessful()) {
+                    fragment.closeDialog();
+                } else {
+                    const errorMessage = parser.getStatusCode() === "403" ?
+                        unauthorizedErrorMessage :
+                        parser.getErrorMessage();
+
+                    this.showError(errorMessage);
+                }
+            },
+            error: () => {
+                BusyIndicator.hide();
+                this.showError("An unexpected error has occurred. Please contact your administrator.");
+            }
+        });
     }
 }
