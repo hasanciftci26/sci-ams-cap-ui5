@@ -5,7 +5,7 @@
     xmlns:core="sap.ui.core"
 >
     <Dialog
-        escapeHandler=".onDialogESC"
+        escapeHandler=".onAddressDialogESC"
         titleAlignment="Center"
         contentWidth="85%"
     >
@@ -136,7 +136,7 @@
         <endButton>
             <Button
                 text="Close"
-                press="onCloseDialog"
+                press="onCloseAddressDialog"
             />
         </endButton>
     </Dialog>

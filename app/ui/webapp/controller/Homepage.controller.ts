@@ -1,4 +1,6 @@
 import MessageStrip from "sap/m/MessageStrip";
+import BusyIndicator from "sap/ui/core/BusyIndicator";
+import SimpleForm from "sap/ui/layout/form/SimpleForm";
 import Filter from "sap/ui/model/Filter";
 import Context from "sap/ui/model/odata/v2/Context";
 import ODataListBinding from "sap/ui/model/odata/v2/ODataListBinding";
@@ -6,6 +8,9 @@ import { ODataModel$RequestFailedEvent } from "sap/ui/model/odata/v2/ODataModel"
 import Table from "sap/ui/table/Table";
 import BaseController from "sci/ams/cap/controller/BaseController";
 import FragmentManager from "sci/ams/cap/lib/core/FragmentManager";
+import ODataResponseParser from "sci/ams/cap/lib/core/ODataResponseParser";
+import SimpleFormValidator from "sci/ams/cap/lib/core/SimpleFormValidator";
+import { ODataResponse } from "sci/ams/cap/types/ODataResponseParser.types";
 
 /**
  * @namespace sci.ams.cap.controller
@@ -17,6 +22,9 @@ export default class Homepage extends BaseController {
 
     private selectedEmployeeID: string;
     private selectedEmployeeName: string;
+    private employeeContext: Context;
+    private employeeAddressContext: Context;
+    private departmentContext: Context;
     private employeeAddressFragment: FragmentManager;
 
     // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -32,49 +40,45 @@ export default class Homepage extends BaseController {
     // Event Handlers
     // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-    // public onNewEmployee() {
-    //     this.createEmployeeModel({
-    //         employeeID: null,
-    //         firstName: null,
-    //         lastName: null,
-    //         countryCode: null,
-    //         dateOfBirth: null,
-    //         departmentID: null
-    //     });
+    public onNewEmployee() {
+        this.employeeContext = this.getODataModel().createEntry("/Employees", {}) as Context;
 
-    //     this.fragment.openDialog("homepage.employee.NewEmployee");
-    // }
+        this.fragment.openDialog("homepage.employee.NewEmployee").then((dialog) => {
+            dialog.setBindingContext(this.employeeContext);
+        });
+    }
 
-    // public async onCreateNewEmployee() {
-    //     const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfNewEmployee"));
+    public async onCreateNewEmployee() {
+        const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfNewEmployee"));
 
-    //     if (hasError) {
-    //         this.showError("Please correct the highlighted fields.");
-    //         return;
-    //     }
+        if (hasError) {
+            this.showError("Please correct the highlighted fields.");
+            return;
+        }
 
-    //     BusyIndicator.show(0);
+        BusyIndicator.show(0);
 
-    //     const data = this.json.getModelData<Employee>("employee");
+        this.getODataModel().submitChanges({
+            success: (response?: ODataResponse) => {
+                BusyIndicator.hide();
+                const parser = new ODataResponseParser(response);
 
-    //     try {
-    //         const http = new HttpClient();
+                if (parser.isSuccessful()) {
+                    this.fragment.closeDialog();
+                } else {
+                    const errorMessage = parser.getStatusCode() === "403" ?
+                        "You are not authorized to create an employee." :
+                        parser.getErrorMessage();
 
-    //         await http.post<Employee, Employee>("/employee", data);
-
-    //         this.fragment.closeDialog();
-    //         this.loadEmployees();
-    //     } catch (error) {
-    //         if (error instanceof HttpError && error.status === 403) {
-    //             this.showError("You are not authorized to create an employee.");
-    //             return;
-    //         }
-
-    //         this.showError((error as Error).message);
-    //     } finally {
-    //         BusyIndicator.hide();
-    //     }
-    // }
+                    this.showError(errorMessage);
+                }
+            },
+            error: () => {
+                BusyIndicator.hide();
+                this.showError("An unexpected error has occurred. Please contact your administrator.");
+            }
+        });
+    }
 
     // public onNewDepartment() {
     //     this.createDepartmentModel({
@@ -438,21 +442,45 @@ export default class Homepage extends BaseController {
     //     });
     // }
 
-    public onCloseDialog() {
+    public onCloseEmployeeDialog() {
+        this.getODataModel().resetChanges([this.employeeContext.getPath()], true, true);
         this.fragment.closeDialog();
     }
 
-    public onDialogESC(event: { resolve: Function; reject: Function; }) {
+    public onEmployeeDialogESC(event: { resolve: Function; reject: Function; }) {
         event.reject();
+        this.getODataModel().resetChanges([this.employeeContext.getPath()], true, true);
+        this.fragment.closeDialog();
+    }
+
+    public onCloseDepartmentDialog() {
+        this.getODataModel().resetChanges([this.departmentContext.getPath()], true, true);
+        this.fragment.closeDialog();
+    }
+
+    public onDepartmentDialogESC(event: { resolve: Function; reject: Function; }) {
+        event.reject();
+        this.getODataModel().resetChanges([this.departmentContext.getPath()], true, true);
         this.fragment.closeDialog();
     }
 
     public onCloseAddressDialog() {
-        this.employeeAddressFragment.closeDialog();
+        this.fragment.closeDialog();
     }
 
     public onAddressDialogESC(event: { resolve: Function; reject: Function; }) {
         event.reject();
+        this.fragment.closeDialog();
+    }
+
+    public onCloseEditAddressDialog() {
+        this.getODataModel().resetChanges([this.employeeAddressContext.getPath()], true, true);
+        this.employeeAddressFragment.closeDialog();
+    }
+
+    public onEditAddressDialogESC(event: { resolve: Function; reject: Function; }) {
+        event.reject();
+        this.getODataModel().resetChanges([this.employeeAddressContext.getPath()], true, true);
         this.employeeAddressFragment.closeDialog();
     }
 
