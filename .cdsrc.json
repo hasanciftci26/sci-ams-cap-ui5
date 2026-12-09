@@ -8,7 +8,9 @@
                     "admin": {
                         "password": "admin",
                         "policies": [
-                            "cap.EmployeeMasterDataAdmin"
+                            "cap.EmployeeMasterDataViewer",
+                            "cap.DepartmentMasterDataViewer",
+                            "cap.EmployeeAddressAdmin"
                         ],
                         "attr": {
                             "userRegion": "FR"

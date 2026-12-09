@@ -52,10 +52,10 @@ annotate EmployeeManagement.EmployeeAddresses with @(restrict: [
 annotate EmployeeManagement.Departments with @(restrict: [
     {
         grant: '*',
-        to   : 'DepartmentAdmin'
+        to   : 'DepartmentMasterDataAdmin'
     },
     {
         grant: 'READ',
-        to   : 'DepartmentViewer'
+        to   : 'DepartmentMasterDataViewer'
     }
 ]);

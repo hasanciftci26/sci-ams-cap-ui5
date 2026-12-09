@@ -1,4 +1,5 @@
 import MessageStrip from "sap/m/MessageStrip";
+import Text from "sap/m/Text";
 import BusyIndicator from "sap/ui/core/BusyIndicator";
 import SimpleForm from "sap/ui/layout/form/SimpleForm";
 import Filter from "sap/ui/model/Filter";
@@ -219,116 +220,64 @@ export default class Homepage extends BaseController {
             const binding = this.getById<Table>("tblEmployeeAddresses").getBinding("rows") as ODataListBinding;
             dialog.setTitle(`${this.selectedEmployeeName}'s Addresses`);
             binding.filter(new Filter("employeeID", "EQ", this.selectedEmployeeID));
+            binding.resume();
         });
     }
 
-    // public onNewEmployeeAddress() {
-    //     this.createEmployeeAddressModel({
-    //         employeeID: this.selectedEmployeeID,
-    //         employeeName: this.selectedEmployeeName,
-    //         addressID: null,
-    //         countryCode: null,
-    //         city: null,
-    //         postalCode: null,
-    //         street: null,
-    //         houseNumber: null,
-    //         additionalAddressLine: null
-    //     });
+    public onNewEmployeeAddress() {
+        this.employeeAddressContext = this.getODataModel().createEntry("/EmployeeAddresses", {
+            properties: {
+                employeeID: this.selectedEmployeeID
+            }
+        }) as Context;
 
-    //     this.employeeAddressFragment.openDialog("homepage.employee.NewEmployeeAddress");
-    // }
+        this.employeeAddressFragment.openDialog("homepage.employee.NewEmployeeAddress").then((dialog) => {
+            dialog.setBindingContext(this.employeeAddressContext);
+            this.getById<Text>("txtEmployeeName").setText(this.selectedEmployeeName);
+        });
+    }
 
-    // public async onCreateNewEmployeeAddress() {
-    //     const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfNewEmployeeAddress"));
+    public async onCreateNewEmployeeAddress() {
+        const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfNewEmployeeAddress"));
 
-    //     if (hasError) {
-    //         this.showError("Please correct the highlighted fields.");
-    //         return;
-    //     }
+        if (hasError) {
+            this.showError("Please correct the highlighted fields.");
+            return;
+        }
 
-    //     BusyIndicator.show(0);
+        this.submitODataChanges("You are not authorized to create an employee address.", this.employeeAddressFragment);
+    }
 
-    //     const data = this.json.getModelData<EmployeeAddressFinalData>("employeeAddress");
+    public onEditEmployeeAddress() {
+        const context = this.getSelectedEmployeeAddressContext();
 
-    //     try {
-    //         const http = new HttpClient();
-    //         const { employeeID, employeeName, ...payload } = data;
+        if (!context) {
+            this.showError("Please select an employee address record on the table.");
+            return;
+        }
 
-    //         await http.post<EmployeeAddress, EmployeeAddressCreate>(`/employee/${this.selectedEmployeeID}/address`, payload);
+        this.employeeAddressContext = context;
 
-    //         this.employeeAddressFragment.closeDialog();
-    //         this.loadEmployeeAddresses();
-    //     } catch (error) {
-    //         if (error instanceof HttpError && error.status === 403) {
-    //             this.showError("You are not authorized to create an employee address.");
-    //             return;
-    //         }
+        this.employeeAddressFragment.openDialog("homepage.employee.EditEmployeeAddress").then((dialog) => {
+            dialog.setBindingContext(context);
+        });
+    }
 
-    //         this.showError((error as Error).message);
-    //     } finally {
-    //         BusyIndicator.hide();
-    //     }
-    // }
+    public async onCompleteEditEmployeeAddress() {
+        if (!this.getODataModel().hasPendingChanges()) {
+            this.showError("No changes were made.");
+            return;
+        }
 
-    // public onEditEmployeeAddress() {
-    //     const employeeAddress = this.getSelectedEmployeeAddressData();
+        const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfEditEmployeeAddress"));
 
-    //     if (!employeeAddress) {
-    //         this.showError("Please select an employee address record on the table.");
-    //         return;
-    //     }
+        if (hasError) {
+            this.showError("Please correct the highlighted fields.");
+            return;
+        }
 
-    //     const initialAddressData = {
-    //         employeeName: this.selectedEmployeeName,
-    //         ...employeeAddress
-    //     };
-
-    //     this.initialEmployeeAddressData = initialAddressData;
-    //     this.createEmployeeAddressModel({ ...initialAddressData });
-    //     this.employeeAddressFragment.openDialog("homepage.employee.EditEmployeeAddress");
-    // }
-
-    // public async onCompleteEditEmployeeAddress() {
-    //     const data = this.json.getModelData<EmployeeAddressFinalData>("employeeAddress");
-    //     const { employeeID, employeeName, addressID, ...current } = data;
-    //     const { employeeID: _employeeID, employeeName: _employeeName, addressID: _addressID, ...initial } = this.initialEmployeeAddressData;
-
-    //     const payload = this.getChanges(initial, current);
-
-    //     if (!Object.keys(payload).length) {
-    //         this.showError("No changes were made.");
-    //         return;
-    //     }
-
-    //     const hasError = await SimpleFormValidator.hasError(this.getById<SimpleForm>("sfEditEmployeeAddress"));
-
-    //     if (hasError) {
-    //         this.showError("Please correct the highlighted fields.");
-    //         return;
-    //     }
-
-    //     BusyIndicator.show(0);
-
-    //     try {
-    //         const http = new HttpClient();
-
-    //         await http.patch<EmployeeAddress, Partial<Omit<EmployeeAddress, "employeeID" | "addressID">>>(
-    //             `/employee/${employeeID}/address/${addressID}`, payload
-    //         );
-
-    //         this.employeeAddressFragment.closeDialog();
-    //         this.loadEmployeeAddresses();
-    //     } catch (error) {
-    //         if (error instanceof HttpError && error.status === 403) {
-    //             this.showError("You are not authorized to update an employee address.");
-    //             return;
-    //         }
-
-    //         this.showError((error as Error).message);
-    //     } finally {
-    //         BusyIndicator.hide();
-    //     }
-    // }
+        this.submitODataChanges("You are not authorized to update an employee address.", this.employeeAddressFragment);
+    }
 
     // public onDeleteEmployeeAddress() {
     //     const employeeAddress = this.getSelectedEmployeeAddressData();

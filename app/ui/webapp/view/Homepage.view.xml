@@ -32,12 +32,7 @@
                                 selectionMode="Single"
                                 selectionBehavior="Row"
                                 busyIndicatorDelay="0"
-                                rows="{
-                                    path: '/Employees',
-                                    events: {
-                                        dataReceived: '.onEmployeesReceived'
-                                    }
-                                }"
+                                rows="{/Employees}"
                             >
                                 <table:extension>
                                     <OverflowToolbar>
@@ -163,12 +158,7 @@
                                 selectionMode="Single"
                                 selectionBehavior="Row"
                                 busyIndicatorDelay="0"
-                                rows="{
-                                    path: '/Departments',
-                                    events: {
-                                        dataReceived: '.onDepartmentsReceived'
-                                    }                                
-                                }"
+                                rows="{/Departments}"
                             >
                                 <table:extension>
                                     <OverflowToolbar>
