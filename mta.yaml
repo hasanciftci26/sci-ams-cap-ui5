@@ -13,8 +13,7 @@ build-parameters:
     - builder: custom
       commands:
         - npm ci
-        - npx cds build --production
-        - npm run build-ts
+        - npm run build-cap
 
 # ──────────────────────────────────────────────────────────────── Modules ─────────────────────────────────────────────────────────────────
 
@@ -27,6 +26,8 @@ modules:
     parameters:
       instances: 1
       buildpack: nodejs_buildpack
+      disk-quota: 512M
+      memory: 512M      
       routes:
         # Normal route
         - route: "${default-url}"
@@ -54,8 +55,6 @@ modules:
             app-identifier: backend-service
     deployed-after:
       - sci-ams-cap-policies-deployer
-    properties:
-      AMS_DCL_ROOT: ams/dcl
 
 # ──────────────────── SAP Cloud Identity Services AMS Policies Deployer Module ────────────────────
   - name: sci-ams-cap-policies-deployer

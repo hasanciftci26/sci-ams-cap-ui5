@@ -6,7 +6,7 @@
   "scripts": {
     "start": "cds-serve",
     "start:local": "cds serve all --with-mocks --in-memory",
-    "build-ts": "tsc"
+    "build-cap": "cds build --production && shx mkdir -p gen/srv/srv/data && shx cp db/data/*.csv gen/srv/srv/data/ && tsc"
   },
   "dependencies": {
     "@cap-js-community/odata-v2-adapter": "^1.16.3",
@@ -20,6 +20,7 @@
     "@sap/ams-dev": "^3",
     "@sap/cds-dk": "^10",
     "@types/node": "^26.0.0",
+    "shx": "^0.4.0",
     "tsx": "^4",
     "typescript": "^7.0.0"
   }
