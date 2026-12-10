@@ -19,11 +19,3 @@ export type HTTPResponse = {
     headers?: Record<string, string>;
     body?: string;
 };
-
-export type ErrorBody = {
-    error?: {
-        message?: {
-            value?: string;
-        };
-    };
-};

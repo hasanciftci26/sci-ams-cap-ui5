@@ -1,10 +1,11 @@
 import BaseObject from "sap/ui/base/Object";
-import { BatchResponse, ChangeResponse, ErrorBody, ODataResponse } from "sci/ams/cap/types/ODataResponseParser.types";
+import { ErrorBody } from "sci/ams/cap/types/Global.types";
+import { BatchResponse, ChangeResponse, ODataResponse } from "sci/ams/cap/types/ODataSubmitResponseParser.types";
 
 /**
  * @namespace sci.ams.cap.lib.core
  */
-export default class ODataResponseParser extends BaseObject {
+export default class ODataSubmitResponseParser extends BaseObject {
     private rawResponse?: ODataResponse;
     private statusCode = "500";
     private success = false;

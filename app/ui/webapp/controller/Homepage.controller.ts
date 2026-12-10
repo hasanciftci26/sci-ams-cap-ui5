@@ -9,9 +9,11 @@ import { ODataModel$RequestFailedEvent } from "sap/ui/model/odata/v2/ODataModel"
 import Table from "sap/ui/table/Table";
 import BaseController from "sci/ams/cap/controller/BaseController";
 import FragmentManager from "sci/ams/cap/lib/core/FragmentManager";
-import ODataResponseParser from "sci/ams/cap/lib/core/ODataResponseParser";
+import ODataDeleteResponseParser from "sci/ams/cap/lib/core/ODataDeleteResponseParser";
+import ODataSubmitResponseParser from "sci/ams/cap/lib/core/ODataSubmitResponseParser";
 import SimpleFormValidator from "sci/ams/cap/lib/core/SimpleFormValidator";
-import { ODataResponse } from "sci/ams/cap/types/ODataResponseParser.types";
+import { ODataDeleteResponse } from "sci/ams/cap/types/ODataDeleteResponseParser.types";
+import { ODataResponse } from "sci/ams/cap/types/ODataSubmitResponseParser.types";
 
 /**
  * @namespace sci.ams.cap.controller
@@ -158,8 +160,16 @@ export default class Homepage extends BaseController {
 
             context.delete({
                 groupId: "$direct"
-            }).catch((error) => {
-                // TODO
+            }).catch((error?: ODataDeleteResponse) => {
+                const parser = new ODataDeleteResponseParser(error);
+
+                if (!parser.isSuccessful()) {
+                    const errorMessage = parser.getStatusCode() === "403" ?
+                        "You are not authorized to delete an employee." :
+                        parser.getErrorMessage();
+
+                    this.showError(errorMessage);
+                }
             }).finally(() => {
                 BusyIndicator.hide();
             });
@@ -179,8 +189,16 @@ export default class Homepage extends BaseController {
 
             context.delete({
                 groupId: "$direct"
-            }).catch((error) => {
-                // TODO
+            }).catch((error?: ODataDeleteResponse) => {
+                const parser = new ODataDeleteResponseParser(error);
+
+                if (!parser.isSuccessful()) {
+                    const errorMessage = parser.getStatusCode() === "403" ?
+                        "You are not authorized to delete a department." :
+                        parser.getErrorMessage();
+
+                    this.showError(errorMessage);
+                }
             }).finally(() => {
                 BusyIndicator.hide();
             });
@@ -274,8 +292,16 @@ export default class Homepage extends BaseController {
 
             context.delete({
                 groupId: "$direct"
-            }).catch((error) => {
-                // TODO
+            }).catch((error?: ODataDeleteResponse) => {
+                const parser = new ODataDeleteResponseParser(error);
+
+                if (!parser.isSuccessful()) {
+                    const errorMessage = parser.getStatusCode() === "403" ?
+                        "You are not authorized to delete an employee address." :
+                        parser.getErrorMessage();
+
+                    this.showError(errorMessage);
+                }
             }).finally(() => {
                 BusyIndicator.hide();
             });
@@ -390,7 +416,7 @@ export default class Homepage extends BaseController {
         this.getODataModel().submitChanges({
             success: (response?: ODataResponse) => {
                 BusyIndicator.hide();
-                const parser = new ODataResponseParser(response);
+                const parser = new ODataSubmitResponseParser(response);
 
                 if (parser.isSuccessful()) {
                     fragment.closeDialog();
