@@ -1,10 +1,12 @@
 {
-    "display-name": "sci-ams-cap-ui5",
+    "name": "sci-ams-cap-ui5",
+    "display-name": "SCI AMS CAP SAPUI5 Sample Instance",
     "authorization": {
         "enabled": true,
         "value-help-url": "",
         "value-help-api-name": ""
     },
+
     "oauth2-configuration": {
         "token-policy": {
             "access-token-format": "jwt"
