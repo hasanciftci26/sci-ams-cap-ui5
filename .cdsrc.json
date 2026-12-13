@@ -1,8 +1,15 @@
 {
     "requires": {
-        "[development]": {
-            "db": "sqlite:memory",
-            "auth": {
+        "db": {
+            "[development]": {
+                "kind": "sqlite:memory"
+            },
+            "[production]": {
+                "kind": "sqlite:memory"
+            }
+        },
+        "auth": {
+            "[development]": {
                 "kind": "mocked",
                 "users": {
                     "admin": {
@@ -17,11 +24,46 @@
                         }
                     }
                 }
+            },
+            "[production]": {
+                "kind": "ias"
             }
         },
-        "[production]": {
-            "db": "sqlite:memory",
-            "auth": "ias"
+        "ExpressTechnical": {
+            "kind": "rest",
+            "[development]": {
+                "credentials": {
+                    "url": "http://localhost:3456",
+                    "path": "/ams/api/v1",
+                    "authentication": "BasicAuthentication",
+                    "username": "admin",
+                    "password": "admin"
+                }
+            },
+            "[production]": {
+                "credentials": {
+                    "destination": "express-api-technical",
+                    "path": "/ams/api/v1"
+                }
+            }
+        },
+        "ExpressPrincipal": {
+            "kind": "rest",
+            "[development]": {
+                "credentials": {
+                    "url": "http://localhost:3456",
+                    "path": "/ams/api/v1",
+                    "authentication": "BasicAuthentication",
+                    "username": "admin",
+                    "password": "admin"
+                }
+            },
+            "[production]": {
+                "credentials": {
+                    "destination": "express-api-principal",
+                    "path": "/ams/api/v1"
+                }
+            }
         }
     }
 }

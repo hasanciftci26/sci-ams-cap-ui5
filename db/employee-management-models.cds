@@ -30,3 +30,13 @@ entity EmployeeAddresses : cuid, ISOCountry {
 entity Departments : cuid {
     name : String(100) not null;
 };
+
+@cds.persistence.skip
+entity RemoteEmployees {
+    key employeeID   : String(12);
+        firstName    : String(40);
+        lastName     : type of firstName;
+        countryCode  : String(2);
+        dateOfBirth  : Date;
+        departmentID : UUID;
+};
