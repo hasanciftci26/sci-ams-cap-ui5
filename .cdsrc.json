@@ -44,9 +44,6 @@
                 "credentials": {
                     "destination": "express-api-technical",
                     "path": "/ams/api/v1"
-                },
-                "destinationOptions": {
-                    "iasToXsuaaTokenExchange": true
                 }
             }
         },
@@ -65,9 +62,6 @@
                 "credentials": {
                     "destination": "express-api-principal",
                     "path": "/ams/api/v1"
-                },
-                "destinationOptions": {
-                    "iasToXsuaaTokenExchange": true
                 }
             }
         }
