@@ -39,4 +39,5 @@ entity RemoteEmployees {
         countryCode  : String(2);
         dateOfBirth  : Date;
         departmentID : UUID;
+        requestedBy  : String(255);
 };

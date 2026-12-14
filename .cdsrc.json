@@ -36,7 +36,7 @@
                     "url": "http://localhost:3456",
                     "path": "/ams/api/v1",
                     "authentication": "BasicAuthentication",
-                    "username": "admin",
+                    "username": "technical-user|employee-api-readonly",
                     "password": "admin"
                 }
             },

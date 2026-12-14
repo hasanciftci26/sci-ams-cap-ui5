@@ -17,6 +17,8 @@
                     <IconTabFilter
                         key="Employees"
                         text="Employees"
+                        icon="sap-icon://home"
+                        design="Horizontal"
                     >
                         <content>
                             <MessageStrip
@@ -66,9 +68,7 @@
                                             <Label text="Employee ID" />
                                         </table:label>
                                         <table:template>
-                                            <Text
-                                                text="{ID}"
-                                            />
+                                            <Text text="{ID}" />
                                         </table:template>
                                     </table:Column>
 
@@ -77,9 +77,7 @@
                                             <Label text="First Name" />
                                         </table:label>
                                         <table:template>
-                                            <Text
-                                                text="{firstName}"
-                                            />
+                                            <Text text="{firstName}" />
                                         </table:template>
                                     </table:Column>
 
@@ -97,9 +95,7 @@
                                             <Label text="Country Code" />
                                         </table:label>
                                         <table:template>
-                                            <Text
-                                                text="{countryCode}"
-                                            />
+                                            <Text text="{countryCode}" />
                                         </table:template>
                                     </table:Column>
 
@@ -126,9 +122,7 @@
                                             <Label text="Department ID" />
                                         </table:label>
                                         <table:template>
-                                            <Text
-                                                text="{departmentID}"
-                                            />
+                                            <Text text="{departmentID}" />
                                         </table:template>
                                     </table:Column>
                                 </table:columns>
@@ -143,6 +137,8 @@
                     <IconTabFilter
                         key="Departments"
                         text="Departments"
+                        icon="sap-icon://home"
+                        design="Horizontal"
                     >
                         <content>
                             <MessageStrip
@@ -188,9 +184,7 @@
                                             <Label text="Department ID" />
                                         </table:label>
                                         <table:template>
-                                            <Text
-                                                text="{ID}"
-                                            />
+                                            <Text text="{ID}" />
                                         </table:template>
                                     </table:Column>
 
@@ -200,6 +194,224 @@
                                         </table:label>
                                         <table:template>
                                             <Text text="{name}" />
+                                        </table:template>
+                                    </table:Column>
+                                </table:columns>
+
+                                <table:rowMode>
+                                    <rowmodes:Interactive rowCount="20" />
+                                </table:rowMode>
+                            </table:Table>
+                        </content>
+                    </IconTabFilter>
+
+                    <IconTabSeparator />
+
+                    <IconTabFilter
+                        key="RemoteEmployeesTechnical"
+                        text="Employees (Remote Service - Technical User)"
+                        icon="sap-icon://cloud"
+                        design="Horizontal"
+                    >
+                        <content>
+                            <MessageStrip
+                                id="msgRemoteEmployeeTechnicalError"
+                                type="Error"
+                                visible="false"
+                                showIcon="true"
+                                showCloseButton="false"
+                                class="sapUiSmallMarginBottom"
+                            />
+                            <table:Table
+                                id="tblRemoteEmployeesTechnical"
+                                selectionMode="None"
+                                busyIndicatorDelay="0"
+                                rows="{/RemoteEmployeesTechnical}"
+                            >
+                                <table:extension>
+                                    <OverflowToolbar>
+                                        <Title text="Employees" />
+                                    </OverflowToolbar>
+                                </table:extension>
+
+                                <table:columns>
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Employee ID" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{employeeID}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="First Name" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{firstName}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Last Name" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{lastName}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Country Code" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{countryCode}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Date of Birth" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text
+                                                text="{
+                                                    path: 'dateOfBirth',
+                                                    type: 'sap.ui.model.odata.type.Date',
+                                                    formatOptions: {
+                                                        pattern: 'dd MMMM y',
+                                                        style: 'medium'
+                                                    }
+                                                }"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Department ID" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{departmentID}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Requested By" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{requestedBy}" />
+                                        </table:template>
+                                    </table:Column>
+                                </table:columns>
+
+                                <table:rowMode>
+                                    <rowmodes:Interactive rowCount="20" />
+                                </table:rowMode>
+                            </table:Table>
+                        </content>
+                    </IconTabFilter>
+
+                    <IconTabFilter
+                        key="RemoteEmployeesPrincipal"
+                        text="Employees (Remote Service - Principal Propagation)"
+                        icon="sap-icon://cloud"
+                        design="Horizontal"
+                    >
+                        <content>
+                            <MessageStrip
+                                id="msgRemoteEmployeePrincipalError"
+                                type="Error"
+                                visible="false"
+                                showIcon="true"
+                                showCloseButton="false"
+                                class="sapUiSmallMarginBottom"
+                            />
+                            <table:Table
+                                id="tblRemoteEmployeesPrincipal"
+                                selectionMode="None"
+                                busyIndicatorDelay="0"
+                                rows="{/RemoteEmployeesPrincipal}"
+                            >
+                                <table:extension>
+                                    <OverflowToolbar>
+                                        <Title text="Employees" />
+                                    </OverflowToolbar>
+                                </table:extension>
+
+                                <table:columns>
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Employee ID" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{employeeID}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="First Name" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{firstName}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Last Name" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{lastName}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Country Code" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{countryCode}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Date of Birth" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text
+                                                text="{
+                                                    path: 'dateOfBirth',
+                                                    type: 'sap.ui.model.odata.type.Date',
+                                                    formatOptions: {
+                                                        pattern: 'dd MMMM y',
+                                                        style: 'medium'
+                                                    }
+                                                }"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Department ID" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{departmentID}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Requested By" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text text="{requestedBy}" />
                                         </table:template>
                                     </table:Column>
                                 </table:columns>
