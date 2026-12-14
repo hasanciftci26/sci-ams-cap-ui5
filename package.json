@@ -5,12 +5,14 @@
   "private": true,
   "scripts": {
     "start": "cds-serve",
-    "start:local": "cds serve all --with-mocks --in-memory",
+    "start:local": "cds watch --profile development --ext txt",
     "build-cap": "cds build --production && shx mkdir -p gen/srv/srv/data && shx cp db/data/*.csv gen/srv/srv/data/ && tsc"
   },
   "dependencies": {
     "@cap-js-community/odata-v2-adapter": "^1.16.3",
     "@cap-js/sqlite": "^3",
+    "@sap-cloud-sdk/connectivity": "^4.10.0",
+    "@sap-cloud-sdk/http-client": "^4.10.0",
     "@sap/ams": "^3",
     "@sap/cds": "^10",
     "@sap/xssec": "^4"
