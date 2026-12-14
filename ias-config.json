@@ -7,7 +7,6 @@
         "value-help-api-name": ""
     },
     "access-token-format": "jwt",
-    "xsuaa-cross-consumption": true,
     "oauth2-configuration": {
         "redirect-uris": [
             "https://*sci-ams-cap-approuter.cfapps.eu10-005.hana.ondemand.com/login/callback?authType=ias"
