@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "start": "cds-serve",
-    "start:local": "cds watch --profile development --ext txt",
+    "start:local": "cds serve all --with-mocks --in-memory? --resolve-bindings --profile development",
     "build-cap": "cds build --production && shx mkdir -p gen/srv/srv/data && shx cp db/data/*.csv gen/srv/srv/data/ && tsc"
   },
   "dependencies": {

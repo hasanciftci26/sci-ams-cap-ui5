@@ -4,7 +4,11 @@ aspect ISOCountry {
     countryCode : String(2) not null;
 };
 
-entity Employees : ISOCountry {
+aspect Requestor {
+    virtual requestedBy : String(255);
+};
+
+entity Employees : ISOCountry, Requestor {
     key ID           : String(12);
         firstName    : String(40) not null;
         lastName     : String(40) not null;
@@ -16,7 +20,7 @@ entity Employees : ISOCountry {
                            on toDepartment.ID = $self.departmentID;
 };
 
-entity EmployeeAddresses : cuid, ISOCountry {
+entity EmployeeAddresses : cuid, ISOCountry, Requestor {
     key employeeID            : Employees:ID;
         city                  : String(150) not null;
         postalCode            : String(150) not null;
@@ -27,7 +31,7 @@ entity EmployeeAddresses : cuid, ISOCountry {
                                     on toEmployee.ID = $self.employeeID;
 };
 
-entity Departments : cuid {
+entity Departments : cuid, Requestor {
     name : String(100) not null;
 };
 

@@ -20,7 +20,8 @@
                             "cap.EmployeeAddressAdmin"
                         ],
                         "attr": {
-                            "userRegion": "FR"
+                            "userRegion": "FR",
+                            "email": "admin@test.local"
                         }
                     }
                 }

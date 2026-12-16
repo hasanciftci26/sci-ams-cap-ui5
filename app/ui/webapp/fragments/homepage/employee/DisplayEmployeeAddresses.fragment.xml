@@ -120,9 +120,16 @@
                             <Label text="Additional Address Line" />
                         </table:label>
                         <table:template>
-                            <Text
-                                text="{additionalAddressLine}"
-                            />
+                            <Text text="{additionalAddressLine}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column>
+                        <table:label>
+                            <Label text="Requested By" />
+                        </table:label>
+                        <table:template>
+                            <Text text="{requestedBy}" />
                         </table:template>
                     </table:Column>
                 </table:columns>
