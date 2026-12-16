@@ -30,7 +30,7 @@
                 "kind": "ias"
             }
         },
-        "ExpressTechnical": {
+        "ExpressSystemApi": {
             "kind": "rest",
             "[development]": {
                 "credentials": {
@@ -43,12 +43,12 @@
             },
             "[production]": {
                 "credentials": {
-                    "destination": "express-api-technical",
+                    "destination": "express-system-api",
                     "path": "/ams/api/v1"
                 }
             }
         },
-        "ExpressPrincipal": {
+        "ExpressUserApi": {
             "kind": "rest",
             "[development]": {
                 "credentials": {
@@ -61,7 +61,7 @@
             },
             "[production]": {
                 "credentials": {
-                    "destination": "express-api-principal",
+                    "destination": "express-user-api",
                     "path": "/ams/api/v1"
                 }
             }

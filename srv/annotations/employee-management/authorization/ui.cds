@@ -1,6 +1,6 @@
-using EmployeeManagement from '../../../employee-management-service';
+using EmployeeManagementUi from '../../../employee-management-ui';
 
-annotate EmployeeManagement.Employees with @(restrict: [
+annotate EmployeeManagementUi.Employees with @(restrict: [
     {
         grant: '*',
         to   : 'EmployeeMasterDataAdmin'
@@ -36,9 +36,9 @@ annotate EmployeeManagement.Employees with @(restrict: [
     }
 ]);
 
-annotate EmployeeManagement.Employees with @ams.attributes: {countryCode: (countryCode)};
+annotate EmployeeManagementUi.Employees with @ams.attributes: {countryCode: (countryCode)};
 
-annotate EmployeeManagement.EmployeeAddresses with @(restrict: [
+annotate EmployeeManagementUi.EmployeeAddresses with @(restrict: [
     {
         grant: '*',
         to   : 'EmployeeAddressAdmin'
@@ -49,7 +49,7 @@ annotate EmployeeManagement.EmployeeAddresses with @(restrict: [
     }
 ]);
 
-annotate EmployeeManagement.Departments with @(restrict: [
+annotate EmployeeManagementUi.Departments with @(restrict: [
     {
         grant: '*',
         to   : 'DepartmentMasterDataAdmin'

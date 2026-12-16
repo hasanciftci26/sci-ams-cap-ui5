@@ -32,7 +32,7 @@ entity Departments : cuid {
 };
 
 @cds.persistence.skip
-entity RemoteEmployees {
+entity EmployeesApi {
     key employeeID   : String(12);
         firstName    : String(40);
         lastName     : type of firstName;

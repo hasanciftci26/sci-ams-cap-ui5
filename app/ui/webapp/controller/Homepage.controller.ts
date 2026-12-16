@@ -373,13 +373,13 @@ export default class Homepage extends BaseController {
                     this.getById<MessageStrip>("msgDepartmentError").setVisible(true);
                     this.getById<MessageStrip>("msgDepartmentError").setText("You are not authorized to display departments.");
                     break;
-                case url.startsWith("RemoteEmployeesTechnical"):
-                    this.getById<MessageStrip>("msgRemoteEmployeeTechnicalError").setVisible(true);
-                    this.getById<MessageStrip>("msgRemoteEmployeeTechnicalError").setText("You are not authorized to display remote employees.");
+                case url.startsWith("EmployeesSystemApi"):
+                    this.getById<MessageStrip>("msgEmployeeSystemApiError").setVisible(true);
+                    this.getById<MessageStrip>("msgEmployeeSystemApiError").setText("You are not authorized to display system api employees.");
                     break;
-                case url.startsWith("RemoteEmployeesPrincipal"):
-                    this.getById<MessageStrip>("msgRemoteEmployeePrincipalError").setVisible(true);
-                    this.getById<MessageStrip>("msgRemoteEmployeePrincipalError").setText("You are not authorized to display remote employees.");
+                case url.startsWith("EmployeesUserApi"):
+                    this.getById<MessageStrip>("msgEmployeeUserApiError").setVisible(true);
+                    this.getById<MessageStrip>("msgEmployeeUserApiError").setText("You are not authorized to display user api employees.");
                     break;
             }
         }

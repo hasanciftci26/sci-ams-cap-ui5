@@ -17,7 +17,7 @@
         "description": "{{appDescription}}",
         "dataSources": {
             "mainService": {
-                "uri": "/odata/v2/employee-management/",
+                "uri": "/odata/v2/employee-management/ui/",
                 "type": "OData",
                 "settings": {
                     "odataVersion": "2.0"

@@ -1,10 +1,10 @@
 import cds from "@sap/cds";
 import ErrorParser from "./lib/core/ErrorParser.js";
 
-export default class EmployeeManagement extends cds.ApplicationService {
+export default class EmployeeManagementUi extends cds.ApplicationService {
     public override async init() {
-        this.on("READ", "RemoteEmployeesTechnical", async (req) => {
-            const remoteService = await cds.connect.to("ExpressTechnical");
+        this.on("READ", "EmployeesSystemApi", async (req) => {
+            const remoteService = await cds.connect.to("ExpressSystemApi");
 
             try {
                 const employees = await remoteService.get("/employee");
@@ -15,8 +15,8 @@ export default class EmployeeManagement extends cds.ApplicationService {
             }
         });
 
-        this.on("READ", "RemoteEmployeesPrincipal", async (req) => {
-            const remoteService = await cds.connect.to("ExpressPrincipal");
+        this.on("READ", "EmployeesUserApi", async (req) => {
+            const remoteService = await cds.connect.to("ExpressUserApi");
 
             try {
                 const employees = await remoteService.get("/employee");

@@ -208,14 +208,14 @@
                     <IconTabSeparator />
 
                     <IconTabFilter
-                        key="RemoteEmployeesTechnical"
+                        key="EmployeesSystemApi"
                         text="Employees (Remote Service - Technical User)"
                         icon="sap-icon://cloud"
                         design="Horizontal"
                     >
                         <content>
                             <MessageStrip
-                                id="msgRemoteEmployeeTechnicalError"
+                                id="msgEmployeeSystemApiError"
                                 type="Error"
                                 visible="false"
                                 showIcon="true"
@@ -223,10 +223,10 @@
                                 class="sapUiSmallMarginBottom"
                             />
                             <table:Table
-                                id="tblRemoteEmployeesTechnical"
+                                id="tblEmployeesSystemApi"
                                 selectionMode="None"
                                 busyIndicatorDelay="0"
-                                rows="{/RemoteEmployeesTechnical}"
+                                rows="{/EmployeesSystemApi}"
                             >
                                 <table:extension>
                                     <OverflowToolbar>
@@ -316,14 +316,14 @@
                     </IconTabFilter>
 
                     <IconTabFilter
-                        key="RemoteEmployeesPrincipal"
+                        key="EmployeesUserApi"
                         text="Employees (Remote Service - Principal Propagation)"
                         icon="sap-icon://cloud"
                         design="Horizontal"
                     >
                         <content>
                             <MessageStrip
-                                id="msgRemoteEmployeePrincipalError"
+                                id="msgEmployeeUserApiError"
                                 type="Error"
                                 visible="false"
                                 showIcon="true"
@@ -331,10 +331,10 @@
                                 class="sapUiSmallMarginBottom"
                             />
                             <table:Table
-                                id="tblRemoteEmployeesPrincipal"
+                                id="tblEmployeesUserApi"
                                 selectionMode="None"
                                 busyIndicatorDelay="0"
-                                rows="{/RemoteEmployeesPrincipal}"
+                                rows="{/EmployeesUserApi}"
                             >
                                 <table:extension>
                                     <OverflowToolbar>
