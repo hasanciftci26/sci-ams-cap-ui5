@@ -4,8 +4,10 @@ using {
     Departments       as DBDepartments
 } from '../db/employee-models';
 
+using from './annotations/employee-management/authorization/user-api';
+
 @requires: 'authenticated-user'
-@path: 'employee-management/user-api'
+@path    : 'employee-management/user-api'
 service EmployeeManagementUserApi {
     entity Employees         as
         select from DBEmployees {

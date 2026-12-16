@@ -6,6 +6,24 @@
         "value-help-url": "",
         "value-help-api-name": ""
     },
+    "provided-apis": [
+        {
+            "name": "employee-api-readonly",
+            "description": "Grants read access on employee related APIs."
+        },
+        {
+            "name": "department-api-readonly",
+            "description": "Grants read access on department related APIs."
+        },
+        {
+            "name": "employee-api-admin",
+            "description": "Grants full access on employee related APIs."
+        },
+        {
+            "name": "department-api-admin",
+            "description": "Grants full access on department related APIs."
+        }
+    ],
     "access-token-format": "jwt",
     "xsuaa-cross-consumption": true,
     "oauth2-configuration": {

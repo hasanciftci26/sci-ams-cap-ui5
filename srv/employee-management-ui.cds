@@ -1,11 +1,11 @@
-using from './annotations/employee-management/authorization/ui';
-
 using {
     Employees         as DBEmployees,
     EmployeeAddresses as DBEmployeeAddresses,
     Departments       as DBDepartments,
     EmployeesApi      as DBEmployeesApi
 } from '../db/employee-models';
+
+using from './annotations/employee-management/authorization/ui';
 
 @requires: 'authenticated-user'
 @path    : 'employee-management/ui'

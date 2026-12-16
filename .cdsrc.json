@@ -23,6 +23,12 @@
                             "userRegion": "FR",
                             "email": "admin@test.local"
                         }
+                    },
+                    "api-system-user": {
+                        "password": "admin",
+                        "roles": [
+                            "system-user"
+                        ]
                     }
                 }
             },
